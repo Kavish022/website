@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Solutions - Perfectly Aligned</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-primary: #FFC800;
+            --color-primary-dark: #E6B500;
+            --font-primary: 'Poppins', sans-serif;
+            --font-heading: 'Playfair Display', serif;
+        }   
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+
+            /* overflow-y: scroll; */
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100%;  
+        }
+        
+        body {
+            font-family: var(--font-primary);
+            color: #111827;
+            background: rgb(190, 189, 189);
+            -webkit-font-smoothing: antialiased;
+            /* overflow-x: hidden;
+            overflow-y: auto; */
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* CRITICAL: Single container system for ALL sections */
+        .main-container {
+            width: 100%;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .main-container {
+                padding-left: 32px;
+                padding-right: 32px;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .main-container {
+                padding-left: 48px;
+                padding-right: 48px;
+            }
+        }
+        
+        /* Typography */
+        h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(1.75rem, 5vw, 3.25rem);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        h2 {
+            font-family: var(--font-heading);
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        
+        h3 {
+            font-family: var(--font-heading);
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        
+        p {
+            font-size: clamp(0.875rem, 1.5vw, 1rem);
+            line-height: 1.6;
+        }
+        
+        /* Button */
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: #111827;
+            font-weight: 700;
+            padding: 12px 28px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.875rem;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        /* Card Hover */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        @media (min-width: 1024px) {
+            .card-hover:hover {
+                transform: translateY(-8px);
+            }
+        }
+        
+        /* Overlay */
+        .overlay-dark::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.7));
+            z-index: 1;
+        }
+        
+        .overlay-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Images */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .img-cover {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Section Spacing */
+        .section-py {
+            padding-top: clamp(40px, 8vw, 80px);
+            padding-bottom: clamp(40px, 8vw, 80px);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 overflow-y-scroll scrollbar-none">
+    
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="main-container">
+            <div class="flex items-center justify-between h-16 md:h-20 ">
+                <div class="relative w-64 md:w-70">
+                    <input type="text" placeholder="Search..." class="w-full pl-4 pr-10 py-2 md:py-3 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                    <svg class="w-4 h-4 md:w-5 md:h-5 absolute right-3 top-1/2 -translate-y-1/2 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M16 10.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+                    </svg>
+                </div>
+                <button class="p-3 ml-4 hover:bg-gray-100 rounded-lg">
+                    <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="relative mb-10 min-h-[70vh] lg:min-h-screen bg-cover bg-center flex items-center overlay-dark" style="background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80');">
+        <div class="main-container overlay-content py-12 md:py-16">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-16">
+                <div class="text-white max-w-2xl text-center lg:text-left">
+                    <h1 class="mb-6 text-5xl sm:text-3xl">
+                        Preparing For Your Success,<br>
+                        <em>We Provide Truly Prominent IT Solutions</em>
+                    </h1>
+                </div>
+                
+                <div class="w-full max-w-md">
+                    <div class="bg-white p-6 md:p-8 shadow-2xl">
+                        <h3 class="text-xl md:text-2xl font-bold mb-3">Make An Appointment</h3>
+                        <p class="text-gray-600 mb-6 text-sm">Get in touch and discover how we can help.</p>
+                        <input type="text" placeholder="Your Name" class="w-full p-3 text-sm border border-gray-300 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        <input type="email" placeholder="Email" class="w-full p-3 text-sm border border-gray-300 rounded-lg mb-6 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        <button class="btn-primary w-full rounded-none">SUBMIT</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Service Cards - ALIGNED WITH MAIN CONTAINER -->
+    <section class="relative -mt-16 md:-mt-20 lg:-mt-24 z-30 py-8">
+        <div class="main-container">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-gray-100 relative pt-14 card-hover">
+                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 bg-yellow-400 rounded-2xl flex items-center justify-center shadow-lg">
+                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L2 7V17C2 17.5304 2.21071 18.0391 2.58579 18.4142C2.96086 18.7893 3.46957 19 4 19H20C20.5304 19 21.0391 18.7893 21.4142 18.4142C21.7893 18.0391 22 17.5304 22 17V7L12 2Z" fill="#111827"/>
+                            <path d="M12 22V12M7 13L12 10L17 13" stroke="#FFC800" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-center font-bold mb-3">Mobile <em>Development</em></h3>
+                    <p class="text-gray-600 text-sm text-center leading-relaxed mb-4">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolores mollitia ipsam facilis.
+                    </p>
+                    <div class="text-center">
+                        <button class="text-sm font-bold text-gray-800 hover:text-yellow-500 uppercase underline underline-offset-4">More</button>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-gray-100 relative pt-14 card-hover">
+                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 bg-yellow-400 rounded-2xl flex items-center justify-center shadow-lg">
+                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="8" fill="#111827"/>
+                            <path d="M12 8V16M8 12H16" stroke="#FFC800" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-center font-bold mb-3">Mobility <em>Services</em></h3>
+                    <p class="text-gray-600 text-sm text-center leading-relaxed mb-4">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolores mollitia ipsam facilis.
+                    </p>
+                    <div class="text-center">
+                        <button class="text-sm font-bold text-gray-800 hover:text-yellow-500 uppercase underline underline-offset-4">More</button>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-gray-100 relative pt-14 card-hover">
+                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 bg-yellow-400 rounded-2xl flex items-center justify-center shadow-lg">
+                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="3" width="18" height="18" rx="2" fill="#111827"/>
+                            <path d="M8 3V21M16 3V21M3 8H21M3 16H21" stroke="#FFC800" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-center font-bold mb-3">Software <em>Consulting</em></h3>
+                    <p class="text-gray-600 text-sm text-center leading-relaxed mb-4">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolores mollitia ipsam facilis.
+                    </p>
+                    <div class="text-center">
+                        <button class="text-sm font-bold text-gray-800 hover:text-yellow-500 uppercase underline underline-offset-4">More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- 5images ssection -->
+   <section class="section-py bg-white">
+    <div class="main-container">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 -mt-5 -mb-5">
+            
+            <!-- Left side - Large image -->
+            <div class="overflow-hidden shadow-lg h-64 md:h-96 lg:h-full min-h-[350px]">
+                <img src="/assets/helping_one.jpg" alt="Team collaboration" class="img-cover">
+            </div>
+            
+            <!-- Right side - Grid of 4 images -->
+            <div class="grid grid-cols-2 gap-4">
+                
+                <!-- 1st image -->
+                <div class="aspect-square overflow-hidden shadow-md">
+                    <img src="/assets/marketing.jpg" alt="Marketing" class="img-cover">
+                </div>
+
+                <!-- 2nd image -->
+                <div class="aspect-square overflow-hidden shadow-md">
+                    <img src="/assets/qoute.jpg" alt="Strategy" class="img-cover">
+                </div>
+
+                <!-- 3rd image -->
+                <div class="aspect-square overflow-hidden shadow-md">
+                    <img src="/assets/handshake.jpg" alt="Partnership" class="img-cover">
+                </div>
+
+                <!-- 4th image -->
+                <div class="aspect-square overflow-hidden shadow-md">
+                    <img src="/assets/business.png" alt="Business" class="img-cover">
+                </div>
+                
+            </div>
+            
+        </div>
+    </div>
+</section>
+    
+    <!-- Benefits Section - ALIGNED WITH MAIN CONTAINER -->
+    <section class="relative bg-cover bg-center overlay-dark section-py" style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600&q=80');">
+        <div class="main-container overlay-content">
+            <h2 class="text-white text-center mb-12 text-5xl -mt-6">Benefits of <em>working</em> with us</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 -mt-5  -mb-5">
+                <!-- Benefit 1-6 -->
+                <div class="bg-white rounded-2xl shadow-xl p-6 text-center card-hover">
+                    <div class="text-5xl md:text-6xl font-bold text-yellow-500 mb-4">01</div>
+                    <h3 class="mb-4">High <em>Quality</em></h3>
+                    <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                        We deliver exceptional quality in every project, ensuring your digital solutions exceed standards.
+                    </p>
+                    <button class="text-sm font-bold text-gray-800 hover:text-yellow-500 uppercase">More</button>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-xl p-6 text-center card-hover">
+                    <div class="text-5xl md:text-6xl font-bold text-yellow-500 mb-4">02</div>
+                    <h3 class="mb-4">Creative <em>Team</em></h3>
+                    <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                        Our talented team brings innovative thinking and technical expertise to every challenge.
+                    </p>
+                    <button class="text-sm font-bold text-gray-800 hover:text-yellow-500 uppercase">More</button>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-xl p-6 text-center card-hover">
+                    <div class="text-5xl md:text-6xl font-bold text-yellow-500 mb-4">03</div>
+                    <h3 class="mb-4">Amazing <em>Results</em></h3>
+                    <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                        Track record of delivering projects that exceed client expectations and objectives.
+                    </p>
+                    <button class="text-sm font-bold text-gray-800 hover:text-yellow-500 uppercase">More</button>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-xl p-6 text-center card-hover">
+                    <div class="text-5xl md:text-6xl font-bold text-yellow-500 mb-4">04</div>
+                    <h3 class="mb-4">Best <em>Pricing</em></h3>
+                    <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                        Competitive pricing models that provide exceptional value without compromising quality.
+                    </p>
+                    <button class="text-sm font-bold text-gray-800 hover:text-yellow-500 uppercase">More</button>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-xl p-6 text-center card-hover">
+                    <div class="text-5xl md:text-6xl font-bold text-yellow-500 mb-4">05</div>
+                    <h3 class="mb-4"><em>Innovations</em></h3>
+                    <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                        Stay ahead with cutting-edge technologies that position your business for success.
+                    </p>
+                    <button class="text-sm font-bold text-gray-800 hover:text-yellow-500 uppercase">More</button>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-xl p-6 text-center card-hover">
+                    <div class="text-5xl md:text-6xl font-bold text-yellow-500 mb-4">06</div>
+                    <h3 class="mb-4"><em>24/7 Support</em></h3>
+                    <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                        Round-the-clock support ensuring your systems run smoothly and issues are resolved.
+                    </p>
+                    <button class="text-sm font-bold text-gray-800 hover:text-yellow-500 uppercase">More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Team Section - ALIGNED WITH MAIN CONTAINER -->
+    <section class="section-py bg-white -mt-6  -mb-5">
+        <div class="main-container">
+            <div class="text-center mb-12">
+                <h2 class="mb-4 text-5xl">Our <em>Team</em></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-sm">Meet the talented professionals behind our success</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 -mt-3">
+                <!-- Team Member 1 -->
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg card-hover">
+                    <div class="w-32 h-32 md:w-40 md:h-40 mx-auto mb-6 bg-gradient-to-br from-yellow-200 to-yellow-400 rounded-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt="Team member" class="img-cover">
+                    </div>
+                    <h3 class="mb-2">Jeffrey Brown</h3>
+                    <p class="text-yellow-500 font-semibold mb-4 text-xs">Creative Leader</p>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                        Expert in full-stack development with over 10 years of experience building scalable solutions.
+                    </p>
+                    <div class="flex justify-center gap-3">
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-yellow-100">
+                            <svg class="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-yellow-100">
+                            <svg class="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-yellow-100">
+                            <svg class="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Team Members 2 & 3 - Same structure -->
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg card-hover">
+                    <div class="w-32 h-32 md:w-40 md:h-40 mx-auto mb-6 bg-gradient-to-br from-blue-200 to-blue-400 rounded-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80" alt="Team member" class="img-cover">
+                    </div>
+                    <h3 class="mb-2">Ann Richmond</h3>
+                    <p class="text-yellow-500 font-semibold mb-4 text-xs">UX/UI Designer</p>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                        Creative designer specializing in user-centered design with a passion for intuitive experiences.
+                    </p>
+                    <div class="flex justify-center gap-3">
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-yellow-100"><svg class="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-yellow-100"><svg class="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-yellow-100"><svg class="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg card-hover">
+                    <div class="w-32 h-32 md:w-40 md:h-40 mx-auto mb-6 bg-gradient-to-br from-purple-200 to-purple-400 rounded-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&q=80" alt="Team member" class="img-cover">
+                    </div>
+                    <h3 class="mb-2">Alex Greenfield</h3>
+                    <p class="text-yellow-500 font-semibold mb-4 text-xs">Programming Guru</p>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                        Strategic leader with proven expertise in delivering complex IT projects on time and within budget.
+                    </p>
+                    <div class="flex justify-center gap-3">
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-yellow-100"><svg class="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-yellow-100"><svg class="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-yellow-100"><svg class="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Portfolio - ALIGNED WITH MAIN CONTAINER -->
+    <section class="section-py bg-gray-100">
+        <div class="main-container -mt-10  -mb-3">
+            <div class="text-center mb-12">
+                <h2 class="mb-4 text-5xl">Our Latest Case Study</h2>
+                <i>
+<h3 class="text-gray-800 text-3xl">For Your Business</h3>
+                </i>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-0 -mt-4">
+                <div class="aspect-square overflow-hidden">
+                    <img src="/assets/firstCol.png" alt="Project" class="img-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square overflow-hidden">
+                    <img src="/assets/secondcol.png" alt="Project" class="img-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square overflow-hidden">
+                    <img src="/assets/thirdcol.png" alt="Project" class="img-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square overflow-hidden">
+                    <img src="/assets/fourthcol.png" alt="Project" class="img-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square overflow-hidden">
+                    <img src="/assets/fifth.png" alt="Project" class="img-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square overflow-hidden">
+                    <img src="/assets/sixth.png" alt="Project" class="img-cover hover:scale-110 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Content Section - ALIGNED WITH MAIN CONTAINER -->
+    <section class="section-py bg-white -mt-5  -mb-5">
+        <div class="main-container">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="mb-6 leading-tight text-5xl">
+                        We dwelling elegance<br>
+                        do <em>shutters appetite</em><br>
+                        <em>yourself diverted.</em>
+                    </h2>
+                    <p class="text-gray-600 mb-8 text-sm leading-relaxed">
+                        As a result of our philosophy to be the most forward thinking company and our focus on understanding customer needs.
+                    </p>
+                    <button class="btn-primary">READ MORE</button>
+                </div>
+                
+                <div class="space-y-10">
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0">
+                            <span class="text-4xl md:text-5xl font-bold text-yellow-500">01</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="bg-gray-200 h-40 mb-4 rounded-xl overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&q=80" alt="Service" class="img-cover">
+                            </div>
+                            <p class="text-gray-800 text-sm font-semibold leading-relaxed">
+                                We take pride in being market leaders in introducing an instant online booking system.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0">
+                            <span class="text-4xl md:text-5xl font-bold text-yellow-500">02</span>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-gray-800 text-sm font-semibold leading-relaxed">
+                                Providing the facility for our customers to manage their bookings online with ease.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing - ALIGNED WITH MAIN CONTAINER -->
+    <section class="section-py bg-gray-900 text-white -mb-5">
+        <div class="main-container -mt-5">
+            <h2 class="text-center mb-12 text-5xl">Premium Plans</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white text-black p-6 rounded-2xl card-hover">
+                    <h3 class="font-bold text-sm mb-3 text-center">FREE</h3>
+                    <div class="text-4xl font-bold mb-2 text-center">$0</div>
+                    <p class="text-center text-sm mb-6">Per Month</p>
+                    <ul class="text-xs text-gray-600 space-y-2 mb-6">
+                        <li>15 Users</li>
+                        <li>Feature 2</li>
+                        <li>Feature 3</li>
+                        <li>Feature 4</li>
+                    </ul>
+                    <button class="bg-yellow-400 hover:bg-yellow-500 w-full py-3 rounded-full font-bold text-sm">GET PLAN</button>
+                </div>
+                
+                <div class="bg-white text-black p-6 rounded-2xl card-hover">
+                    <h3 class="font-bold text-sm mb-3 text-center">STANDARD</h3>
+                    <div class="text-4xl font-bold mb-2 text-center">$29</div>
+                    <p class="text-center text-sm mb-6">Per Month</p>
+                    <ul class="text-xs text-gray-600 space-y-2 mb-6">
+                        <li>15 Users</li>
+                        <li>Feature 2</li>
+                        <li>Feature 3</li>
+                        <li>Feature 4</li>
+                    </ul>
+                    <button class="bg-yellow-400 hover:bg-yellow-500 w-full py-3 rounded-full font-bold text-sm">GET PLAN</button>
+                </div>
+                
+                <div class="bg-yellow-400 text-black p-6 rounded-2xl shadow-2xl lg:scale-105 card-hover">
+                    <h3 class="font-bold text-sm mb-3 text-center">BUSINESS</h3>
+                    <div class="text-4xl font-bold mb-2 text-center">$59</div>
+                    <p class="text-center text-sm mb-6">Per Month</p>
+                    <ul class="text-xs space-y-2 mb-6">
+                        <li>15 Users</li>
+                        <li>Feature 2</li>
+                        <li>Feature 3</li>
+                        <li>Feature 4</li>
+                    </ul>
+                    <button class="bg-white hover:bg-gray-100 text-black w-full py-3 rounded-full font-bold text-sm">GET PLAN</button>
+                </div>
+                
+                <div class="bg-white text-black p-6 rounded-2xl card-hover">
+                    <h3 class="font-bold text-sm mb-3 text-center">PROFESSIONAL</h3>
+                    <div class="text-4xl font-bold mb-2 text-center">$139</div>
+                    <p class="text-center text-sm mb-6">Per Month</p>
+                    <ul class="text-xs text-gray-600 space-y-2 mb-6">
+                        <li>15 Users</li>
+                        <li>Feature 2</li>
+                        <li>Feature 3</li>
+                        <li>Feature 4</li>
+                    </ul>
+                    <button class="bg-yellow-400 hover:bg-yellow-500 w-full py-3 rounded-full font-bold text-sm">GET PLAN</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer - ALIGNED WITH MAIN CONTAINER -->
+    <footer class="relative bg-cover bg-center section-py -mt-5 -mb-5" style="background-image: url('https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1600&q=80');">
+        <div class="absolute inset-0 bg-black/75"></div>
+        
+        <div class="main-container relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="text-white space-y-8">
+                    <div>
+                        <h3 class="text-lg font-bold mb-3">Call us</h3>
+                        <p class="text-sm mb-1">1 (234) 567-891</p>
+                        <p class="text-sm">1 (234) 987-654</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-lg font-bold mb-3">Location</h3>
+                        <p class="text-sm leading-relaxed">
+                            121 Rock Street, 21 Avenue,<br>
+                            New York, NY 92103-9000
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-lg font-bold mb-3">Our top services</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li>✓ Local transfers</li>
+                            <li>✓ Airport Transfers</li>
+                            <li>✓ Excursions and Tours</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div>
+                    <form class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Enter your Name" class="w-full px-4 py-3 text-sm rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                            <input type="text" placeholder="Enter your address" class="w-full px-4 py-3 text-sm rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="tel" placeholder="Enter your phone" class="w-full px-4 py-3 text-sm rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                            <input type="email" placeholder="Enter email address" class="w-full px-4 py-3 text-sm rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        </div>
+                        
+                        <textarea placeholder="Enter your message" rows="5" class="w-full px-4 py-3 text-sm rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400 resize-none"></textarea>
+                        
+                        <div class="flex items-center text-white text-sm">
+                            <input type="checkbox" id="terms" class="mr-2 w-4 h-4 accent-yellow-400">
+                            <label for="terms">I accept the <a href="#" class="text-yellow-400 hover:underline">Terms of service</a></label>
+                        </div>
+                        
+                        <button type="submit" class="bg-yellow-400 hover:bg-yellow-500 text-black font-bold px-10 py-3 rounded-full uppercase text-sm">SUBMIT</button>
+                    </form>
+                    
+                    <div class="flex justify-center gap-3 mt-8">
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-white hover:bg-yellow-400 transition-all">
+                            <svg class="w-4 h-4 text-gray-800" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-white hover:bg-yellow-400 transition-all">
+                            <svg class="w-4 h-4 text-gray-800" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-white hover:bg-yellow-400 transition-all">
+                            <svg class="w-4 h-4 text-gray-800" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-white hover:bg-yellow-400 transition-all">
+                            <svg class="w-4 h-4 text-gray-800" fill="currentColor" viewBox="0 0 24 24"><path d="M13.162 18.994c.609 0 .858-.406.858-.859V11.85c0-.453-.249-.859-.858-.859h-2.324c-.609 0-.859.406-.859.859v6.285c0 .453.25.859.859.859h2.324z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 4.237 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.182-.78 1.172-4.97 1.172-4.97s-.299-.6-.299-1.486c0-1.39.806-2.428 1.81-2.428.852 0 1.264.64 1.264 1.408 0 .858-.545 2.14-.828 3.33-.236.995.5 1.807 1.48 1.807 1.778 0 3.144-1.874 3.144-4.58 0-2.393-1.72-4.068-4.176-4.068-2.845 0-4.515 2.135-4.515 4.34 0 .859.331 1.781.745 2.281a.3.3 0 01.069.288l-.278 1.133c-.044.183-.145.223-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.965-.525-2.291-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446C17.523 22 22 17.523 22 12S17.523 2 12 2z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-white hover:bg-yellow-400 transition-all">
+                            <svg class="w-4 h-4 text-gray-800" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+</body>
+</html>
